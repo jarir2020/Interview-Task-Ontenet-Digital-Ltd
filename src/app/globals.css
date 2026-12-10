@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --nitro-neon: #e0e600;
+  --nitro-neon-dim: #7d8000;
+  --nitro-surface: #070707;
+  --nitro-radial-core: #272727;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: var(--font-outfit), system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: #e0e600;
+    color: #000000;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-outfit), sans-serif;
+}
+
+.font-sans-ui {
+  font-family: var(--font-outfit), system-ui, sans-serif;
+}
+
+/* Figma studio radial dark backdrop matching #272727 -> #000000 */
+.nitro-stage-bg {
+  background: radial-gradient(circle at 50% 44%, #272727 0%, #101010 46%, #000000 100%);
+}
+
+/* Specular cylindrical glint animation for metallic aluminum cans */
+@keyframes can-sheen-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.45;
+  }
+  75% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-can-sheen {
+  animation: can-sheen-sweep 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Custom slim scrollbar for drawers */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2f2f2f;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e0e600;
+}
