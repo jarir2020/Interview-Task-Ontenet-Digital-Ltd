@@ -8,7 +8,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Plus,
-  RotateCcw,
   RotateCw,
   Sparkles,
 } from "lucide-react";
@@ -16,7 +15,6 @@ import {
   FlavorId,
   NITRO_FLAVORS,
   NavTarget,
-  SHOWCASE_STAGES,
   ShowcaseStage,
 } from "@/data/flavors";
 import { Navbar } from "@/components/Navbar";
@@ -189,7 +187,6 @@ export function NitroShowcase() {
     return () => window.removeEventListener("wheel", onWheel);
   }, [anyOverlayOpen, stage, stepStage]);
 
-  const activeAccentHex = stage === 2 ? selectedFlavor.accentHex : "#E0E600";
   const activeGlowRgba =
     stage === 2 ? selectedFlavor.glowRgba : "rgba(224, 230, 0, 0.14)";
 
@@ -235,7 +232,7 @@ export function NitroShowcase() {
       />
 
       {/* Main 3-Stage Choreography */}
-      <main className="relative z-10 mx-auto flex w-full max-w-[1640px] flex-1 flex-col justify-center px-5 pb-3 pt-1 sm:px-8 lg:px-14">
+      <main className="relative z-10 mx-auto flex w-full max-w-[1640px] flex-1 flex-col justify-center px-5 pb-6 pt-1 sm:px-8 sm:pb-8 lg:px-14">
         <AnimatePresence mode="wait">
           {/* STAGE 0: HERO (Energy Drink 001) */}
           {stage === 0 && (
@@ -741,64 +738,6 @@ export function NitroShowcase() {
           )}
         </AnimatePresence>
       </main>
-
-      {/* Bottom In-Flow Sticky Stage HUD (zero overlap over buttons or paragraphs) */}
-      <footer className="sticky bottom-3 z-30 mt-auto flex justify-center px-4 pb-3 pt-1 pointer-events-none">
-        <div className="pointer-events-auto flex items-center gap-1.5 rounded-full border border-white/15 bg-black/85 px-2.5 py-1.5 shadow-2xl backdrop-blur-xl sm:gap-2">
-          <button
-            type="button"
-            onClick={() => stepStage(-1)}
-            disabled={stage === 0}
-            aria-label="Previous Showcase Scene"
-            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-white/75 transition-colors hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
-          >
-            <ChevronLeft size={16} />
-          </button>
-
-          {SHOWCASE_STAGES.map((st) => {
-            const active = stage === st.id;
-            return (
-              <button
-                key={st.id}
-                type="button"
-                onClick={() => goToStage(st.id)}
-                className={`cursor-pointer rounded-full px-3 py-1 text-[11px] font-semibold tracking-wider transition-all ${
-                  active
-                    ? "text-black shadow-sm"
-                    : "text-white/65 hover:text-white"
-                }`}
-                style={{
-                  backgroundColor: active ? activeAccentHex : "transparent",
-                }}
-              >
-                <span className="mr-1 opacity-75">{st.code}</span>
-                <span>{st.label}</span>
-              </button>
-            );
-          })}
-
-          {stage === 2 ? (
-            <button
-              type="button"
-              onClick={() => goToStage(0)}
-              aria-label="Replay From Hero"
-              title="Replay Hero Sequence"
-              className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-white/75 transition-colors hover:bg-white/10 hover:text-[#E0E600]"
-            >
-              <RotateCcw size={14} />
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => stepStage(1)}
-              aria-label="Next Showcase Scene"
-              className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-white/75 transition-colors hover:bg-white/10 hover:text-[#E0E600]"
-            >
-              <ChevronRight size={16} />
-            </button>
-          )}
-        </div>
-      </footer>
 
       {/* Overlays */}
       <PackCartDrawer

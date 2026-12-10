@@ -105,34 +105,6 @@ export const NITRO_FLAVORS: NitroFlavor[] = [
 
 export type ShowcaseStage = 0 | 1 | 2;
 
-export interface StageDescriptor {
-  id: ShowcaseStage;
-  code: string;
-  label: string;
-  hint: string;
-}
-
-export const SHOWCASE_STAGES: StageDescriptor[] = [
-  {
-    id: 0,
-    code: "01",
-    label: "Hero",
-    hint: "Click stage, scroll, or use arrows to ignite",
-  },
-  {
-    id: 1,
-    code: "02",
-    label: "Heritage",
-    hint: "Since 2002 producing — click to unveil all 5 flavors",
-  },
-  {
-    id: 2,
-    code: "03",
-    label: "Lineup",
-    hint: "Select or drag any can to inspect specs in 3D",
-  },
-];
-
 export type NavTarget = "home" | "shop" | "about" | "gallery" | "contact";
 
 export const NAV_LINKS: { label: string; target: NavTarget }[] = [
