@@ -43,3 +43,6 @@ Some_Figma_Images/
 
 # local manual startup script
 start.sh
+
+# next.js generated agent instructions
+AGENTS.md
