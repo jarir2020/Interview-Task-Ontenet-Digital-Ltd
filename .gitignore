@@ -40,3 +40,6 @@ next-env.d.ts
 
 # local raw figma export staging
 Some_Figma_Images/
+
+# local manual startup script
+start.sh
