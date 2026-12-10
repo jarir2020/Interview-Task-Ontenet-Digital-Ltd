@@ -20,6 +20,8 @@ interface CanVariantAssets {
   highlight: CanHighlight;
 }
 
+// Central cans (hero/oversized/center) share the 896x339.86 shadow geometry;
+// negative top aligns Ellipse 1 along the rim/underside once rotated 90deg.
 const centralHighlight: CanHighlight = {
   left: 75.4115,
   top: -6.25,
@@ -28,6 +30,7 @@ const centralHighlight: CanHighlight = {
   imageInset: "-98.57% -9.54%",
 };
 
+// Side cans (medium/small) use the tighter 522/442 shadow geometry in Stage 2.
 const sideHighlight: CanHighlight = {
   left: 88.3621,
   top: -6.2433,
@@ -134,6 +137,7 @@ export function FigmaCan({
         </div>
       )}
 
+      {/* Isolate blend stack so color-burn blends strictly against can-body.png */}
       <div className="relative h-full w-full [isolation:isolate]">
         <img
           src="/figma/can-body.png"
@@ -157,6 +161,7 @@ export function FigmaCan({
             maskPosition: "center",
           }}
         >
+          {/* Nested isolate ensures hue tint recolors only saturated wrap pixels before color-burn */}
           <motion.div
             initial={false}
             animate={{ left: resolvedCoverLeft }}

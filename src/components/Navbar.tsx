@@ -51,6 +51,7 @@ export function DesktopFigmaNavbar({
         ))}
       </nav>
 
+      {/* Sharp rectangular CTA matches Figma; cart count badge renders only after adding items */}
       <button
         type="button"
         onClick={onOpenCart}
