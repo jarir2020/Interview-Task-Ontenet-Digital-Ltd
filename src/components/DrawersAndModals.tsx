@@ -58,11 +58,15 @@ export function PackCartDrawer({
   return (
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-50 flex justify-end">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+        <motion.div
+          key="pack-cart-drawer"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
+          className="fixed inset-0 z-50 flex justify-end"
+        >
+          <div
             onClick={onClose}
             className="fixed inset-0 bg-black/75 backdrop-blur-sm"
           />
@@ -219,7 +223,7 @@ export function PackCartDrawer({
               </>
             )}
           </motion.aside>
-        </div>
+        </motion.div>
       )}
     </AnimatePresence>
   );
@@ -246,11 +250,15 @@ export function GalleryModal({
   return (
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+        <motion.div
+          key="gallery-modal"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+        >
+          <div
             onClick={onClose}
             className="fixed inset-0 bg-black/80 backdrop-blur-md"
           />
@@ -259,9 +267,10 @@ export function GalleryModal({
             role="dialog"
             aria-modal="true"
             aria-labelledby="gallery-modal-title"
-            initial={{ opacity: 0, scale: 0.95, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 12 }}
+            initial={{ scale: 0.95, y: 12 }}
+            animate={{ scale: 1, y: 0 }}
+            exit={{ scale: 0.95, y: 12 }}
+            transition={{ duration: 0.18 }}
             className="relative z-10 max-h-[90dvh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-white/15 bg-[#0c0c0c] p-5 shadow-2xl sm:p-8"
           >
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
@@ -421,7 +430,7 @@ export function GalleryModal({
               </div>
             </div>
           </motion.div>
-        </div>
+        </motion.div>
       )}
     </AnimatePresence>
   );
@@ -447,11 +456,15 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
   return (
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+        <motion.div
+          key="contact-modal"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+        >
+          <div
             onClick={onClose}
             className="fixed inset-0 bg-black/80 backdrop-blur-md"
           />
@@ -460,9 +473,10 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="contact-modal-title"
-            initial={{ opacity: 0, scale: 0.95, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 12 }}
+            initial={{ scale: 0.95, y: 12 }}
+            animate={{ scale: 1, y: 0 }}
+            exit={{ scale: 0.95, y: 12 }}
+            transition={{ duration: 0.18 }}
             className="relative z-10 w-full max-w-lg rounded-2xl border border-white/15 bg-[#0c0c0c] p-6 shadow-2xl sm:p-7"
           >
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
@@ -563,7 +577,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
               </form>
             )}
           </motion.div>
-        </div>
+        </motion.div>
       )}
     </AnimatePresence>
   );
