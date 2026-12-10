@@ -436,13 +436,63 @@ interface ContactModalProps {
 }
 
 export function ContactModal({ open, onClose }: ContactModalProps) {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [inquiry, setInquiry] = useState("");
+  const [nameError, setNameError] = useState<string | null>(null);
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [inquiryError, setInquiryError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+
+  const validateName = (value: string): string | null => {
+    if (!value.trim()) return "Please enter your name.";
+    if (!/^[A-Za-z ]+$/.test(value)) {
+      return "Name can only contain alphabets and spaces (no numbers or special characters).";
+    }
+    return null;
+  };
+
+  const validateEmail = (value: string): string | null => {
+    const trimmed = value.trim();
+    if (!trimmed) return "Please enter your work email.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      return "Please enter a valid work email address.";
+    }
+    return null;
+  };
+
+  const validateInquiry = (value: string): string | null => {
+    if (!value.trim()) return "Please enter your inquiry.";
+    return null;
+  };
+
+  const handleClose = () => {
+    setNameError(null);
+    setEmailError(null);
+    setInquiryError(null);
+    onClose();
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const nextNameError = validateName(name);
+    const nextEmailError = validateEmail(email);
+    const nextInquiryError = validateInquiry(inquiry);
+
+    setNameError(nextNameError);
+    setEmailError(nextEmailError);
+    setInquiryError(nextInquiryError);
+
+    if (nextNameError || nextEmailError || nextInquiryError) {
+      return;
+    }
+
     setSent(true);
     setTimeout(() => {
       setSent(false);
+      setName("");
+      setEmail("");
+      setInquiry("");
       onClose();
     }, 1800);
   };
@@ -459,7 +509,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
         >
           <div
-            onClick={onClose}
+            onClick={handleClose}
             className="fixed inset-0 bg-black/80 backdrop-blur-md"
           />
 
@@ -484,7 +534,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
               </div>
               <button
                 type="button"
-                onClick={onClose}
+                onClick={handleClose}
                 aria-label="Close contact dialog"
                 className="cursor-pointer rounded-md p-1.5 text-white/70 hover:bg-white/10 hover:text-white"
               >
@@ -501,7 +551,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+              <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
                 <div>
                   <label
                     htmlFor="contact-name"
@@ -514,9 +564,41 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                     name="name"
                     required
                     type="text"
+                    value={name}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setName(val);
+                      if (val === "") {
+                        setNameError(null);
+                      } else if (!/^[A-Za-z ]+$/.test(val)) {
+                        setNameError(
+                          "Name can only contain alphabets and spaces (no numbers or special characters)."
+                        );
+                      } else {
+                        setNameError(null);
+                      }
+                    }}
+                    onBlur={() => {
+                      if (name !== "") setNameError(validateName(name));
+                    }}
+                    aria-invalid={Boolean(nameError)}
+                    aria-describedby={nameError ? "contact-name-error" : undefined}
                     placeholder="Alex Mercer"
-                    className="w-full rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white outline-none transition-colors focus:border-[#E0E600]"
+                    className={`w-full rounded-lg border bg-white/5 px-3.5 py-2.5 text-sm text-white outline-none transition-colors ${
+                      nameError
+                        ? "border-red-500 focus:border-red-400"
+                        : "border-white/15 focus:border-[#E0E600]"
+                    }`}
                   />
+                  {nameError && (
+                    <p
+                      id="contact-name-error"
+                      role="alert"
+                      className="mt-1.5 text-xs text-red-400"
+                    >
+                      {nameError}
+                    </p>
+                  )}
                 </div>
                 <div>
                   <label
@@ -530,9 +612,30 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                     name="email"
                     required
                     type="email"
+                    value={email}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setEmail(val);
+                      if (emailError) setEmailError(validateEmail(val));
+                    }}
+                    aria-invalid={Boolean(emailError)}
+                    aria-describedby={emailError ? "contact-email-error" : undefined}
                     placeholder="team@brand.com"
-                    className="w-full rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white outline-none transition-colors focus:border-[#E0E600]"
+                    className={`w-full rounded-lg border bg-white/5 px-3.5 py-2.5 text-sm text-white outline-none transition-colors ${
+                      emailError
+                        ? "border-red-500 focus:border-red-400"
+                        : "border-white/15 focus:border-[#E0E600]"
+                    }`}
                   />
+                  {emailError && (
+                    <p
+                      id="contact-email-error"
+                      role="alert"
+                      className="mt-1.5 text-xs text-red-400"
+                    >
+                      {emailError}
+                    </p>
+                  )}
                 </div>
                 <div>
                   <label
@@ -546,9 +649,30 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                     name="inquiry"
                     required
                     rows={3}
+                    value={inquiry}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setInquiry(val);
+                      if (inquiryError) setInquiryError(validateInquiry(val));
+                    }}
+                    aria-invalid={Boolean(inquiryError)}
+                    aria-describedby={inquiryError ? "contact-inquiry-error" : undefined}
                     placeholder="Interested in stocking NITRO 5-flavor packs or event sponsorship..."
-                    className="w-full rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white outline-none transition-colors focus:border-[#E0E600]"
+                    className={`w-full rounded-lg border bg-white/5 px-3.5 py-2.5 text-sm text-white outline-none transition-colors ${
+                      inquiryError
+                        ? "border-red-500 focus:border-red-400"
+                        : "border-white/15 focus:border-[#E0E600]"
+                    }`}Your Name
                   />
+                  {inquiryError && (
+                    <p
+                      id="contact-inquiry-error"
+                      role="alert"
+                      className="mt-1.5 text-xs text-red-400"
+                    >
+                      {inquiryError}
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-white/55">
