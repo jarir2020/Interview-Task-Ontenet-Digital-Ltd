@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   CheckCircle2,
@@ -16,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { FlavorId, NITRO_FLAVORS, ShowcaseStage } from "@/data/flavors";
+import { FigmaCan } from "@/components/FigmaCan";
 
 export interface CartItem {
   flavorId: FlavorId;
@@ -119,12 +119,12 @@ export function PackCartDrawer({
                       className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] p-3"
                     >
                       <div className="flex items-center gap-3">
-                        <Image
-                          src={flavor.image}
+                        <FigmaCan
                           alt={flavor.name}
-                          width={32}
-                          height={84}
-                          className="h-14 w-auto object-contain"
+                          variant={flavor.tier}
+                          hueColor={flavor.hueColor}
+                          showHighlight={false}
+                          className="h-14 w-auto shrink-0"
                         />
                         <div>
                           <p className="text-sm font-semibold text-white">{flavor.name}</p>
@@ -136,7 +136,7 @@ export function PackCartDrawer({
                       <button
                         type="button"
                         onClick={() => onAddFlavor(flavor.id)}
-                        className="cursor-pointer rounded bg-[#E0E600] px-3 py-1.5 text-xs font-semibold text-black transition-transform hover:scale-105"
+                        className="cursor-pointer bg-[#E0E600] px-3 py-1.5 text-xs font-semibold text-black transition-transform hover:scale-105"
                       >
                         + Add
                       </button>
@@ -156,12 +156,12 @@ export function PackCartDrawer({
                         className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3.5"
                       >
                         <div className="flex items-center gap-3.5">
-                          <Image
-                            src={flavor.image}
+                          <FigmaCan
                             alt={flavor.name}
-                            width={40}
-                            height={96}
-                            className="h-16 w-auto object-contain"
+                            variant={flavor.tier}
+                            hueColor={flavor.hueColor}
+                            showHighlight={false}
+                            className="h-16 w-auto shrink-0"
                           />
                           <div>
                             <p className="text-sm font-bold text-white">{flavor.name}</p>
@@ -215,7 +215,7 @@ export function PackCartDrawer({
                   <button
                     type="button"
                     onClick={handleCheckout}
-                    className="w-full cursor-pointer rounded-[4px] bg-[#E0E600] py-3 text-sm font-bold uppercase tracking-wider text-black transition-all hover:bg-[#f0f62d]"
+                    className="w-full cursor-pointer bg-[#E0E600] py-3 text-sm font-bold uppercase tracking-wider text-black transition-all hover:bg-[#f0f62d]"
                   >
                     Complete Order
                   </button>
@@ -242,10 +242,12 @@ export function GalleryModal({
   onClose,
   onJumpToStage,
 }: GalleryModalProps) {
-  const [inspectIdx, setInspectIdx] = useState(2); // Green default
-  const [spinAngle, setSpinAngle] = useState(0);
+  const [inspectIdx, setInspectIdx] = useState(2);
+  const [wrapShift, setWrapShift] = useState(0);
 
   const selected = NITRO_FLAVORS[inspectIdx];
+  const coverPositions = ["-27.57%", "-163.54%", "-295.31%"];
+  const currentCoverLeft = coverPositions[(wrapShift + 1) % coverPositions.length];
 
   return (
     <AnimatePresence>
@@ -296,36 +298,31 @@ export function GalleryModal({
             </div>
 
             <div className="mt-6 grid gap-6 md:grid-cols-12">
-              {/* Interactive 3D Can Inspector */}
               <div className="flex flex-col items-center justify-between rounded-xl border border-white/10 bg-[#121212] p-6 md:col-span-5">
-                <div className="relative flex h-64 w-full items-center justify-center [perspective:1000px]">
+                <div className="relative flex h-64 w-full items-center justify-center">
                   <div
                     className="pointer-events-none absolute h-44 w-44 rounded-full opacity-35 blur-3xl transition-colors duration-300"
                     style={{ backgroundColor: selected.accentHex }}
                   />
-                  <motion.div
-                    animate={{ rotateY: spinAngle }}
-                    transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-                    className="relative z-10"
-                  >
-                    <Image
-                      src={selected.image}
-                      alt={selected.name}
-                      width={160}
-                      height={420}
-                      className="h-56 w-auto object-contain drop-shadow-[0_20px_28px_rgba(0,0,0,0.9)]"
-                    />
-                  </motion.div>
+                  <FigmaCan
+                    alt={selected.name}
+                    variant={selected.tier}
+                    hueColor={selected.hueColor}
+                    coverLeft={currentCoverLeft}
+                    coverTransition={{ duration: 0.9, ease: [0.42, 0, 0.58, 1] }}
+                    showHighlight={false}
+                    className="relative z-10 h-56 w-auto"
+                  />
                 </div>
 
                 <div className="mt-4 flex w-full items-center justify-between gap-2">
                   <button
                     type="button"
-                    onClick={() => setSpinAngle((a) => a + 360)}
+                    onClick={() => setWrapShift((s) => s + 1)}
                     className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-medium text-white hover:border-[#E0E600] hover:text-[#E0E600]"
                   >
                     <RotateCw size={14} />
-                    <span>Spin Can 360°</span>
+                    <span>Rotate Label</span>
                   </button>
                   <span
                     className="text-sm font-bold"
@@ -336,7 +333,6 @@ export function GalleryModal({
                 </div>
               </div>
 
-              {/* Specs & Stage Jumps */}
               <div className="flex flex-col justify-between gap-5 md:col-span-7">
                 <div>
                   <div className="flex items-center gap-2">
@@ -368,7 +364,6 @@ export function GalleryModal({
                   </div>
                 </div>
 
-                {/* Flavor Swatches */}
                 <div>
                   <p className="mb-2 text-xs font-medium uppercase tracking-wider text-white/50">
                     Select Flavor Edition
@@ -380,7 +375,7 @@ export function GalleryModal({
                         type="button"
                         onClick={() => {
                           setInspectIdx(idx);
-                          setSpinAngle((a) => a + 360);
+                          setWrapShift((s) => s + 1);
                         }}
                         className={`cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all ${
                           idx === inspectIdx
@@ -398,7 +393,6 @@ export function GalleryModal({
                   </div>
                 </div>
 
-                {/* Jump Between Scenes */}
                 <div className="border-t border-white/10 pt-4">
                   <p className="mb-2 text-xs uppercase tracking-wider text-white/50">
                     Jump Directly to Showcase Stage
@@ -570,7 +564,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
 
                 <button
                   type="submit"
-                  className="w-full cursor-pointer rounded-[4px] bg-[#E0E600] py-3 text-sm font-bold uppercase tracking-wider text-black transition-all hover:bg-[#f0f62d]"
+                  className="w-full cursor-pointer bg-[#E0E600] py-3 text-sm font-bold uppercase tracking-wider text-black transition-all hover:bg-[#f0f62d]"
                 >
                   Send Inquiry
                 </button>

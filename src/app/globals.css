@@ -31,31 +31,22 @@
   font-family: var(--font-outfit), system-ui, sans-serif;
 }
 
-/* Figma studio radial dark backdrop matching #272727 -> #000000 */
+/* Exact Figma radial dark studio backdrop (#272727 -> #141414 -> #0A0A0A -> #000000) */
 .nitro-stage-bg {
-  background: radial-gradient(circle at 50% 44%, #272727 0%, #101010 46%, #000000 100%);
+  background: radial-gradient(
+    ellipse farthest-corner at 50% 46.45%,
+    #272727 0%,
+    #141414 42%,
+    #0a0a0a 70%,
+    #000000 100%
+  );
 }
 
-/* Specular cylindrical glint animation for metallic aluminum cans */
-@keyframes can-sheen-sweep {
-  0% {
-    transform: translateX(-140%) skewX(-18deg);
-    opacity: 0;
-  }
-  25% {
-    opacity: 0.45;
-  }
-  75% {
-    opacity: 0.35;
-  }
-  100% {
-    transform: translateX(240%) skewX(-18deg);
-    opacity: 0;
-  }
-}
-
-.animate-can-sheen {
-  animation: can-sheen-sweep 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+/* Container-query scaled 1920x1098 Figma desktop artboard */
+.figma-artboard {
+  width: min(100vw, calc(100dvh * 1920 / 1098));
+  aspect-ratio: 1920 / 1098;
+  container-type: inline-size;
 }
 
 /* Custom slim scrollbar for drawers */

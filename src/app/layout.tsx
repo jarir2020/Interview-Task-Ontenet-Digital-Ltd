@@ -4,7 +4,7 @@ import "./globals.css";
 
 const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700", "800"],
   variable: "--font-outfit",
   display: "swap",
 });
@@ -19,7 +19,7 @@ const russoOne = Russo_One({
 export const metadata: Metadata = {
   title: "NITRO | 3D Animated Energy Drink Experience",
   description:
-    "Interactive 3D-inspired NITRO Energy Drink showcase crafted in Next.js, TypeScript, Tailwind CSS, and Framer Motion for Ontenet Digital Ltd.",
+    "Interactive 3D-animated NITRO Energy Drink showcase crafted in Next.js, TypeScript, Tailwind CSS, and Framer Motion for Ontenet Digital Ltd.",
   icons: {
     icon: "/icon.svg",
   },
