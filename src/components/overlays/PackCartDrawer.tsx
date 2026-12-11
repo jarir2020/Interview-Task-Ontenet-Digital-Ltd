@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { FlavorId, NITRO_FLAVORS } from "@/data/flavors";
 import { FigmaCan } from "@/components/FigmaCan";
+import { useSafeTimeout } from "@/components/overlays/useSafeTimeout";
 
 /** Represents a single flavor line item in the pack cart drawer. */
 export interface CartItem {
@@ -44,6 +45,7 @@ export function PackCartDrawer({
   onClear,
 }: PackCartDrawerProps) {
   const [orderPlaced, setOrderPlaced] = useState(false);
+  const { schedule, cancel } = useSafeTimeout();
 
   const subtotal = items.reduce((sum, item) => {
     const flavor = NITRO_FLAVORS.find((f) => f.id === item.flavorId);
@@ -52,9 +54,19 @@ export function PackCartDrawer({
 
   const shippingCost = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;
 
+  const handleClose = () => {
+    cancel();
+    if (orderPlaced) {
+      onClear();
+      setOrderPlaced(false);
+    }
+    onClose();
+  };
+
   const handleCheckout = () => {
+    if (orderPlaced) return;
     setOrderPlaced(true);
-    setTimeout(() => {
+    schedule(() => {
       onClear();
       setOrderPlaced(false);
       onClose();
@@ -74,7 +86,7 @@ export function PackCartDrawer({
           className="fixed inset-0 z-50 flex justify-end"
         >
           <div
-            onClick={onClose}
+            onClick={handleClose}
             className="fixed inset-0 bg-black/75 backdrop-blur-sm"
           />
 
@@ -95,7 +107,7 @@ export function PackCartDrawer({
               </div>
               <button
                 type="button"
-                onClick={onClose}
+                onClick={handleClose}
                 aria-label="Close bag"
                 className="cursor-pointer rounded-md p-1.5 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
               >

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, MapPin, Phone, X } from "lucide-react";
+import { useSafeTimeout } from "@/components/overlays/useSafeTimeout";
 
 interface ContactModalProps {
   open: boolean;
@@ -56,8 +57,16 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
   const [emailError, setEmailError] = useState<string | null>(null);
   const [inquiryError, setInquiryError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+  const { schedule, cancel } = useSafeTimeout();
 
   const handleClose = () => {
+    cancel();
+    if (sent) {
+      setSent(false);
+      setName("");
+      setEmail("");
+      setInquiry("");
+    }
     setNameError(null);
     setEmailError(null);
     setInquiryError(null);
@@ -79,7 +88,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
     }
 
     setSent(true);
-    setTimeout(() => {
+    schedule(() => {
       setSent(false);
       setName("");
       setEmail("");
@@ -156,6 +165,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                     id="contact-name"
                     name="name"
                     required
+                    maxLength={80}
                     type="text"
                     value={name}
                     onChange={(e) => {
@@ -201,6 +211,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                     id="contact-email"
                     name="email"
                     required
+                    maxLength={120}
                     type="email"
                     value={email}
                     onChange={(e) => {
@@ -235,6 +246,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                     id="contact-inquiry"
                     name="inquiry"
                     required
+                    maxLength={1000}
                     rows={3}
                     value={inquiry}
                     onChange={(e) => {

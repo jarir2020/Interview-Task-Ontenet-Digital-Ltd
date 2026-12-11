@@ -25,7 +25,7 @@ export function SocialLinksRow({ variant, className = "" }: SocialLinksRowProps)
           key={soc.name}
           href={soc.href}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           aria-label={soc.name}
           className={`flex items-center justify-center rounded-full border border-[#E0E600] transition-transform duration-200 hover:scale-110 hover:bg-[#E0E600]/15 ${
             isDesktop ? "h-[2.1875cqw] w-[2.1875cqw]" : "h-10 w-10"
