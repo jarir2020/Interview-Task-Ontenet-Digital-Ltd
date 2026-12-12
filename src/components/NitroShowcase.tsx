@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { MotionConfig } from "framer-motion";
 import { FlavorId, NavTarget, ShowcaseStage } from "@/data/flavors";
 import { DesktopArtboard } from "@/components/showcase/DesktopArtboard";
 import { MobileShowcase } from "@/components/showcase/MobileShowcase";
@@ -112,8 +113,9 @@ export function NitroShowcase() {
   }, [anyOverlayOpen, stage, stepStage]);
 
   return (
-    <div
-      onTouchStart={(e) => {
+    <MotionConfig reducedMotion="user">
+      <div
+        onTouchStart={(e) => {
         touchStart.current = {
           x: e.touches[0].clientX,
           y: e.touches[0].clientY,
@@ -178,6 +180,7 @@ export function NitroShowcase() {
         open={contactOpen}
         onClose={() => setContactOpen(false)}
       />
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

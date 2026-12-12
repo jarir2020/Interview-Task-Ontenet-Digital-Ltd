@@ -2,10 +2,12 @@
 
 import React from "react";
 import {
+  FLAGSHIP_FLAVOR,
   FlavorId,
   NITRO_FLAVORS,
   NavTarget,
   NitroFlavor,
+  SIDE_FLAVORS,
   ShowcaseStage,
 } from "@/data/flavors";
 import { MobileNavbar } from "@/components/Navbar";
@@ -147,9 +149,6 @@ export function MobileShowcase({
   onOpenCart,
   onAddFlavorToCart,
 }: MobileShowcaseProps) {
-  const centerFlavor = NITRO_FLAVORS[2];
-  const sideFlavors = NITRO_FLAVORS.filter((f) => f.id !== "green");
-
   return (
     <div className="relative z-10 flex min-h-dvh w-full flex-col justify-between lg:hidden">
       <MobileNavbar
@@ -277,13 +276,13 @@ export function MobileShowcase({
             {/* Mobile (< sm): Featured flagship above 2x2 side lineup */}
             <div className="flex w-full flex-col items-center gap-7 sm:hidden">
               <MobileFlavorCard
-                flavor={centerFlavor}
+                flavor={FLAGSHIP_FLAVOR}
                 sizeVariant="mobile-featured"
                 onAddFlavorToCart={onAddFlavorToCart}
               />
 
               <div className="grid w-full grid-cols-2 gap-x-4 gap-y-6">
-                {sideFlavors.map((flavor) => (
+                {SIDE_FLAVORS.map((flavor) => (
                   <MobileFlavorCard
                     key={flavor.id}
                     flavor={flavor}

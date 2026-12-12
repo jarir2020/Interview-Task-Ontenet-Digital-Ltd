@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { memo } from "react";
 import { motion, type Transition } from "framer-motion";
 
 export type FigmaCanVariant = "hero" | "oversized" | "center" | "medium" | "small";
@@ -88,7 +88,7 @@ interface FigmaCanProps {
  * highlight layers. Each preset maps to the exact mask and reflection asset
  * used by its Figma artboard.
  */
-export function FigmaCan({
+export const FigmaCan = memo(function FigmaCan({
   alt,
   variant = "center",
   hueColor = null,
@@ -130,6 +130,7 @@ export function FigmaCan({
                 src={assets.highlightSrc}
                 alt=""
                 draggable={false}
+                decoding="async"
                 className="block h-full w-full max-w-none select-none"
               />
             </div>
@@ -143,6 +144,7 @@ export function FigmaCan({
           src="/figma/can-body.png"
           alt={alt}
           draggable={false}
+          decoding="async"
           className="pointer-events-none absolute inset-0 block h-full w-full select-none object-cover"
         />
 
@@ -172,6 +174,7 @@ export function FigmaCan({
               src="/figma/can-wrap.jpg"
               alt=""
               draggable={false}
+              decoding="async"
               className="block h-full w-full max-w-none select-none object-cover"
             />
             {hueColor && (
@@ -188,4 +191,4 @@ export function FigmaCan({
       </div>
     </div>
   );
-}
+});

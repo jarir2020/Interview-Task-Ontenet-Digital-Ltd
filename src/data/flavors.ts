@@ -200,6 +200,19 @@ export const NITRO_FLAVORS: NitroFlavor[] = [
   },
 ];
 
+/** Center flagship formula (Nitro Green). */
+export const FLAGSHIP_FLAVOR: NitroFlavor = NITRO_FLAVORS[2];
+
+/** Surrounding four lineup flavors flanking Nitro Green in Stage 2. */
+export const SIDE_FLAVORS: NitroFlavor[] = NITRO_FLAVORS.filter(
+  (flavor) => flavor.id !== "green"
+);
+
+/** O(1) flavor lookup map indexed by FlavorId. */
+export const FLAVOR_BY_ID: Record<FlavorId, NitroFlavor> = Object.fromEntries(
+  NITRO_FLAVORS.map((flavor) => [flavor.id, flavor])
+) as Record<FlavorId, NitroFlavor>;
+
 export type ShowcaseStage = 0 | 1 | 2;
 
 export type NavTarget = "home" | "shop" | "about" | "gallery" | "contact";

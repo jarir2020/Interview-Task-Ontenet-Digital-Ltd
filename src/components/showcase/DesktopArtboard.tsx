@@ -3,9 +3,11 @@
 import React from "react";
 import { motion } from "framer-motion";
 import {
+  FLAGSHIP_FLAVOR,
   FlavorId,
   NITRO_FLAVORS,
   NavTarget,
+  SIDE_FLAVORS,
   ShowcaseStage,
 } from "@/data/flavors";
 import { DesktopFigmaNavbar } from "@/components/Navbar";
@@ -41,8 +43,7 @@ export function DesktopArtboard({
   onOpenCart,
   onAddFlavorToCart,
 }: DesktopArtboardProps) {
-  const centerFlavor = NITRO_FLAVORS[2];
-  const sideFlavors = NITRO_FLAVORS.filter((f) => f.id !== "green");
+  const centerFlavor = FLAGSHIP_FLAVOR;
   const centerCanState = CENTER_CAN_STATES[stage];
 
   return (
@@ -241,7 +242,7 @@ export function DesktopArtboard({
         </motion.div>
 
         {/* Stage 2 Side Cans & Floor Discs — parked below artboard until Stage 2 */}
-        {sideFlavors.map((flavor) => (
+        {SIDE_FLAVORS.map((flavor) => (
           <React.Fragment key={flavor.id}>
             <motion.div
               initial={false}
