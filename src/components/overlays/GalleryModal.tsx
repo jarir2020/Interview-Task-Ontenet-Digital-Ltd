@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { RotateCw, Sparkles, X } from "lucide-react";
 import { NITRO_FLAVORS, ShowcaseStage } from "@/data/flavors";
 import { FigmaCan } from "@/components/FigmaCan";
+import { useOverlayDismiss } from "@/components/overlays/useOverlayDismiss";
 
 interface GalleryModalProps {
   open: boolean;
@@ -38,6 +39,8 @@ export function GalleryModal({
   const selected = NITRO_FLAVORS[inspectIdx];
   const currentCoverLeft =
     WRAP_COVER_POSITIONS[(wrapShift + 1) % WRAP_COVER_POSITIONS.length];
+
+  useOverlayDismiss({ open, onDismiss: onClose });
 
   return (
     <AnimatePresence>

@@ -10,8 +10,9 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { FlavorId, NITRO_FLAVORS } from "@/data/flavors";
+import { FLAVOR_BY_ID, FlavorId, NITRO_FLAVORS } from "@/data/flavors";
 import { FigmaCan } from "@/components/FigmaCan";
+import { useOverlayDismiss } from "@/components/overlays/useOverlayDismiss";
 import { useSafeTimeout } from "@/components/overlays/useSafeTimeout";
 
 /** Represents a single flavor line item in the pack cart drawer. */
@@ -48,7 +49,7 @@ export function PackCartDrawer({
   const { schedule, cancel } = useSafeTimeout();
 
   const subtotal = items.reduce((sum, item) => {
-    const flavor = NITRO_FLAVORS.find((f) => f.id === item.flavorId);
+    const flavor = FLAVOR_BY_ID[item.flavorId];
     return sum + (flavor ? flavor.price * item.qty : 0);
   }, 0);
 
@@ -62,6 +63,8 @@ export function PackCartDrawer({
     }
     onClose();
   };
+
+  useOverlayDismiss({ open, onDismiss: handleClose });
 
   const handleCheckout = () => {
     if (orderPlaced) return;
@@ -167,7 +170,7 @@ export function PackCartDrawer({
               <>
                 <div className="mt-4 flex-1 space-y-3 overflow-y-auto pr-1">
                   {items.map((item) => {
-                    const flavor = NITRO_FLAVORS.find((f) => f.id === item.flavorId);
+                    const flavor = FLAVOR_BY_ID[item.flavorId];
                     if (!flavor) return null;
 
                     return (

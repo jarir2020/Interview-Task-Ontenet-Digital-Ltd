@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, MapPin, Phone, X } from "lucide-react";
+import { useOverlayDismiss } from "@/components/overlays/useOverlayDismiss";
 import { useSafeTimeout } from "@/components/overlays/useSafeTimeout";
 
 interface ContactModalProps {
@@ -72,6 +73,8 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
     setInquiryError(null);
     onClose();
   };
+
+  useOverlayDismiss({ open, onDismiss: handleClose });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

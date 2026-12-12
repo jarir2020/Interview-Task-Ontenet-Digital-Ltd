@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { NAV_LINKS, NavTarget } from "@/data/flavors";
+import { useOverlayDismiss } from "@/components/overlays/useOverlayDismiss";
 
 interface NavbarProps {
   cartCount: number;
@@ -77,6 +78,12 @@ export function MobileNavbar({
   onOpenCart,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useOverlayDismiss({
+    open: mobileMenuOpen,
+    onDismiss: () => setMobileMenuOpen(false),
+    lockScroll: false,
+  });
 
   const handleLinkClick = (target: NavTarget) => {
     setMobileMenuOpen(false);
