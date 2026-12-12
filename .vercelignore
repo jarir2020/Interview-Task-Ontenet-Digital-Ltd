@@ -1,0 +1,7 @@
+Some_Figma_Images/
+QA_Report.txt
+AGENTS.md
+start.sh
+*.tsbuildinfo
+next-env.d.ts
+.env*

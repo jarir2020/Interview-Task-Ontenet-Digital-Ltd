@@ -2,6 +2,9 @@
 
 **NITRO Energy Drink** — A responsive, interactive 3D-animated landing experience built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and **Framer Motion** as part of the Ontenet Digital Ltd. Frontend Developer technical assessment.
 
+- **Live Demo:** [https://nitro-energy-showcase.vercel.app](https://nitro-energy-showcase.vercel.app)
+- **GitHub Repository:** [https://github.com/jarir2020/Interview-Task-Ontenet-Digital-Ltd](https://github.com/jarir2020/Interview-Task-Ontenet-Digital-Ltd)
+
 > **Evaluation Notice:** Prepared exclusively for Ontenet Digital Ltd. interview evaluation purposes.
 
 ## Key Engineering Highlights
